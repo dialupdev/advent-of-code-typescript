@@ -1,39 +1,35 @@
 // https://adventofcode.com/2022/day/11
 
 class Monkey {
-  public items: number[];
   public operation: (x: number) => number;
-  public test: number;
-  public ifTrue: number;
-  public ifFalse: number;
-
   public inspectionCount = 0;
 
-  constructor(items: number[], operator: string, opValue: string, test: number, ifTrue: number, ifFalse: number) {
-    this.items = items;
-
+  constructor(
+    public items: number[],
+    public operator: string,
+    public opValue: string,
+    public test: number,
+    public ifTrue: number,
+    public ifFalse: number
+  ) {
     const parsedOpValue = parseInt(opValue, 10);
 
     if (operator === "*") {
-      if (isNaN(parsedOpValue)) {
-        this.operation = (x: number) => x * x;
-      } else {
+      if (Number.isInteger(parsedOpValue)) {
         this.operation = (x: number) => x * parsedOpValue;
+      } else {
+        this.operation = (x: number) => x * x;
       }
     } else if (operator === "+") {
-      if (isNaN(parsedOpValue)) {
-        this.operation = (x: number) => x + x;
-      } else {
+      if (Number.isInteger(parsedOpValue)) {
         this.operation = (x: number) => x + parsedOpValue;
+      } else {
+        this.operation = (x: number) => x + x;
       }
     }
-
-    this.test = test;
-    this.ifTrue = ifTrue;
-    this.ifFalse = ifFalse;
   }
 
-  public inspectItems(monkeys: Monkey[], throwTo: (monkey: Monkey, item: number) => void) {
+  public inspectItems(monkeys: Monkey[]) {
     this.inspectionCount += this.items.length;
 
     this.items.forEach(item => {
@@ -44,9 +40,9 @@ class Monkey {
 
       // Decide which monkey to throw the item to
       if (itemValue % this.test === 0) {
-        throwTo(monkeys[this.ifTrue], itemValue);
+        monkeys[this.ifTrue].items.push(itemValue);
       } else {
-        throwTo(monkeys[this.ifFalse], itemValue);
+        monkeys[this.ifFalse].items.push(itemValue);
       }
     });
 
@@ -82,10 +78,6 @@ function createMonkeys(input: string): Monkey[] {
   return monkeys;
 }
 
-function throwTo(monkey: Monkey, item: number): void {
-  monkey.items.push(item);
-}
-
 function part1(input: string): number {
   const monkeys = createMonkeys(input);
 
@@ -95,7 +87,7 @@ function part1(input: string): number {
   for (let i = 0; i < roundCount; i++) {
     // During each round, give each monkey a turn
     monkeys.forEach(monkey => {
-      monkey.inspectItems(monkeys, throwTo);
+      monkey.inspectItems(monkeys);
     });
   }
 

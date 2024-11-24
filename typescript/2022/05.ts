@@ -1,46 +1,48 @@
 // https://adventofcode.com/2022/day/5
 
 function parseInput(input: string): [string[][], string[]] {
-  const inputSplit = input.split("\n");
-  const dividerLineIndex = inputSplit.findIndex(line => line === "");
-
-  const cratesInput = inputSplit.slice(0, dividerLineIndex);
-  const commandsInput = inputSplit.slice(dividerLineIndex + 1);
-
-  const columnLabelLine = cratesInput[cratesInput.length - 1];
+  const lines = input.split("\n");
+  const dividerIndex = lines.findIndex(line => line === "");
 
   // Find column indexes
-  const columnIndexes = columnLabelLine
+  const columnIndexes = lines
+    .at(dividerIndex - 1)
     .split("")
-    .reduce((indexes, char, i) => (isNaN(parseInt(char, 10)) ? indexes : indexes.concat(i)), []);
+    .reduce((indexes, char, i) => (parseInt(char, 10) ? indexes.concat(i) : indexes), []);
 
   const stacks: string[][] = columnIndexes.map(() => []);
 
   // Use column indexes to populate stacks
-  for (let i = cratesInput.length - 2; i >= 0; i--) {
-    columnIndexes.forEach((columnIndex, j) => {
-      const crate = cratesInput[i][columnIndex];
-      if (crate.match(/\w/)) {
-        stacks[j].push(crate);
+  const stacksInput = lines.slice(0, dividerIndex);
+
+  stacksInput.toReversed().forEach(line => {
+    columnIndexes.forEach((columnIndex, i) => {
+      const char = line[columnIndex];
+
+      if (char.match(/\w/)) {
+        stacks[i].push(char);
       }
     });
-  }
+  });
 
-  return [stacks, commandsInput];
+  const commands = lines.slice(dividerIndex + 1);
+
+  return [stacks, commands];
 }
 
 function parseCommand(command: string) {
-  const [_, a, b, c] = command.match(/move (\d+) from (\d+) to (\d+)/)!;
+  const [_, a, b, c] = command.match(/move (\d+) from (\d+) to (\d+)/);
+
   return [parseInt(a, 10), parseInt(b, 10) - 1, parseInt(c, 10) - 1];
 }
 
 function part1(input: string): string {
   const [stacks, commands] = parseInput(input);
 
-  // Move crates around
   commands.forEach(command => {
     const [count, fromIndex, toIndex] = parseCommand(command);
     const cratesToMove = stacks[fromIndex].splice(-count, count).reverse();
+
     stacks[toIndex].push(...cratesToMove);
   });
 
@@ -50,10 +52,10 @@ function part1(input: string): string {
 function part2(input: string): string {
   const [stacks, commands] = parseInput(input);
 
-  // Move crates around
   commands.forEach(command => {
     const [count, fromIndex, toIndex] = parseCommand(command);
     const cratesToMove = stacks[fromIndex].splice(-count, count);
+
     stacks[toIndex].push(...cratesToMove);
   });
 

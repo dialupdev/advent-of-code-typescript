@@ -19,7 +19,7 @@ function cd(root: Directory, cwd: Directory, path: string): Directory {
   if (path === "/") {
     return root;
   } else if (path === "..") {
-    return cwd.parent!;
+    return cwd.parent;
   }
 
   let newCwd = cwd.children.find(child => child.path === path);
@@ -32,12 +32,12 @@ function cd(root: Directory, cwd: Directory, path: string): Directory {
   return newCwd;
 }
 
-function addSize(cwd: Directory, size: number): void {
+function addSizeRecursive(cwd: Directory, size: number): void {
   let currentDir = cwd;
 
   while (currentDir) {
     currentDir.size += size;
-    currentDir = currentDir.parent!;
+    currentDir = currentDir.parent;
   }
 }
 
@@ -49,13 +49,14 @@ function buildFs(root: Directory, input: string[]): void {
 
     if (cdCommand) {
       cwd = cd(root, cwd, cdCommand[1]);
+      return;
     }
 
     const lsOutput = line.match(/^(\d+) (\w+)/);
 
     if (lsOutput) {
       const [_, size] = lsOutput;
-      addSize(cwd, parseInt(size, 10));
+      addSizeRecursive(cwd, parseInt(size, 10));
     }
   });
 }
