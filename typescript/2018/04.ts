@@ -1,138 +1,108 @@
 // https://adventofcode.com/2018/day/4
 
-import range from "../lib/range";
+enum Action {
+  beginShift,
+  fallAsleep,
+  wakeUp,
+}
 
-// function part1(input: string): number {
-function part1(input: string) {
-  const events = input.split("\n").sort();
+interface Record {
+  action: Action;
+  guardId?: number;
+  minute?: number;
+}
 
-  // console.log(events);
+function parseLine(line: string): Record {
+  const [_, guardId] = line.match(/#(\d+) begins shift/) || [];
 
-  let guardNaps = {};
-  let currentGuardId: string;
-  let currentGuardSleepStartTime: number = null;
+  if (guardId) {
+    return {
+      action: Action.beginShift,
+      guardId: parseInt(guardId, 10),
+    };
+  }
 
-  // events.forEach((event, index) => {
-  events.forEach(event => {
-    const shiftChangeEvent = event.match(/Guard (#\d+) begins shift/);
+  const [__, minuteString, action] = line.match(/:(\d{2})\] (falls asleep|wakes up)/);
+  const minute = parseInt(minuteString, 10);
 
-    // console.log(shiftChangeEvent);
+  switch (action) {
+    case "falls asleep":
+      return { action: Action.fallAsleep, minute };
+    case "wakes up":
+      return { action: Action.wakeUp, minute };
+  }
+}
 
-    if (shiftChangeEvent) {
-      currentGuardId = shiftChangeEvent[1];
+function getGuardNaps(input: string): Map<number, Map<number, number>> {
+  const lines = input.split("\n");
+  lines.sort();
 
-      // if (currentGuardSleepStartTime === null) {
-      // console.log(events[index - 1]);
-      // }
-      // console.log(currentGuardId);
-    } else {
-      // if (currentGuardId !== '#1481' && currentGuardId !== '#1553') {
-      //   return;
-      // }
-      // const sleepEvent = event.match(/\d{2}:(\d{2})]\s(falls asleep|wakes up)/);
-      const sleepEvent = event.match(/:(\d{2})/);
-      // const [_, minute, eventType] = sleepEvent;
-      // console.log(sleepEvent);
-      const minute = parseInt(sleepEvent[1]);
+  const guardNaps: Map<number, Map<number, number>> = new Map();
 
-      // console.log(currentGuardSleepStartTime);
+  let currentGuardId = 0;
+  let currentNapStart = 0;
 
-      // if (currentGuardId === '#1481') {
-      // console.log('---', currentGuardId);
-      // }
+  lines.forEach(line => {
+    const record = parseLine(line);
 
-      // if (currentGuardId === '#1481') {
-      // console.log('checking currentGuardSleepStartTime:', currentGuardSleepStartTime);
-      // }
+    if (record.action === Action.beginShift) {
+      currentGuardId = record.guardId;
+    } else if (record.action === Action.fallAsleep) {
+      currentNapStart = record.minute;
+    } else if (record.action === Action.wakeUp) {
+      for (let minute = currentNapStart; minute < record.minute; minute++) {
+        const guardNap = guardNaps.get(currentGuardId) || new Map<number, number>();
+        const guardNapMinute = guardNap.get(minute) || 0;
 
-      if (currentGuardSleepStartTime !== null) {
-        // guardNaps[currentGuardId] =
-        //   (guardNaps[currentGuardId] ? guardNaps[currentGuardId] : 0) +
-        //   minute -
-        //   currentGuardSleepStartTime;
-
-        // Guards count as asleep on the minute they fall asleep,
-        // and they count as awake on the minute they wake up
-        const newSleep = [currentGuardSleepStartTime, minute - 1];
-
-        guardNaps[currentGuardId] = (guardNaps[currentGuardId] ? guardNaps[currentGuardId] : []).concat([newSleep]);
-
-        // if (currentGuardId === '#1481') {
-        // console.log('wake event: minute', minute);
-        // }
-
-        // if (currentGuardId === '#1481') {
-        //   console.log('wake event: minute', minute);
-        //   // console.log(event);
-        //   console.log(currentGuardSleepStartTime);
-        // console.log('adding', minute - currentGuardSleepStartTime);
-        // }
-
-        // console.log('wake event: minute', minute);
-        currentGuardSleepStartTime = null;
-      } else {
-        // console.log('sleep event: minute', minute);
-        // if (currentGuardId === '#1481') {
-        // console.log('sleep event: minute', minute);
-        // }
-        currentGuardSleepStartTime = minute;
+        guardNap.set(minute, guardNapMinute + 1);
+        guardNaps.set(currentGuardId, guardNap);
       }
     }
   });
 
-  // console.log(guardNaps);
+  return guardNaps;
+}
 
-  let sleepiestGuardId;
-  let longestNapLength = 0;
+function part1(input: string) {
+  const guardNaps = Array.from(getGuardNaps(input));
 
-  for (var guardId in guardNaps) {
-    const napLength = guardNaps[guardId]
-      .map(nap => {
-        return nap[1] - nap[0];
-      })
-      .reduce((accumulator, napLength) => {
-        return accumulator + napLength;
-      }, 0);
+  const sleepiestGuard = guardNaps
+    .toSorted((a, b) => {
+      const aSum = a[1].values().reduce((a, b) => a + b);
+      const bSum = b[1].values().reduce((a, b) => a + b);
 
-    // console.log(guardId, napLength);
-
-    if (napLength > longestNapLength) {
-      sleepiestGuardId = guardId;
-      longestNapLength = napLength;
-    }
-  }
-
-  // console.log(sleepiestGuardId);
-
-  const allNapMinutes = guardNaps[sleepiestGuardId]
-    .map(nap => {
-      // console.log(range(nap[0], nap[1]));
-      return range(nap[0], nap[1]);
+      return aSum - bSum;
     })
-    .reduce((accumulator, minutes) => {
-      return accumulator.concat(minutes);
-    }, []);
+    .at(-1);
 
-  // console.log(allNapMinutes);
+  const sleepiestGuardId = sleepiestGuard[0];
+  const sleepiestMinute = Array.from(sleepiestGuard[1])
+    .toSorted((a, b) => a[1] - b[1])
+    .at(-1)
+    .at(0);
 
-  const minuteFrequencies = {};
-  let highestFrequency = 1;
-  let mostFrequentMinute = allNapMinutes[0];
+  return sleepiestGuardId * sleepiestMinute;
+}
 
-  allNapMinutes.forEach(minute => {
-    minuteFrequencies[minute] = minuteFrequencies[minute] ? minuteFrequencies[minute]++ : 1;
+function part2(input: string) {
+  const guardNaps = Array.from(getGuardNaps(input));
 
-    if (minuteFrequencies[minute] > highestFrequency) {
-      mostFrequentMinute = minute;
-      highestFrequency = minuteFrequencies[minute];
-    }
-  });
+  const mostConsistentGuard = guardNaps
+    .toSorted((a, b) => {
+      const aMax = a[1].values().reduce((max, item) => (max > item ? max : item), -Infinity);
+      const bMax = b[1].values().reduce((max, item) => (max > item ? max : item), -Infinity);
 
-  // console.log(allNapMinutes);
-  // console.log(allNapMinutes.sort().reverse());
-  // console.log(mostFrequentMinute);
+      return aMax - bMax;
+    })
+    .at(-1);
 
-  return parseInt(sleepiestGuardId.slice(1)) * mostFrequentMinute;
+  const mostConsistentGuardId = mostConsistentGuard[0];
+  const sleepiestMinute = Array.from(mostConsistentGuard[1])
+    .toSorted((a, b) => a[1] - b[1])
+    .at(-1)
+    .at(0);
+
+  return mostConsistentGuardId * sleepiestMinute;
 }
 
 const input = (await Bun.file("../_input/2018/04.txt").text()).trimEnd();
@@ -140,7 +110,9 @@ const input = (await Bun.file("../_input/2018/04.txt").text()).trimEnd();
 if (import.meta.env.NODE_ENV === "test") {
   const { test, expect } = await import("bun:test");
 
-  test.skip("part 1", () => expect(part1(input)).toBe(0));
+  test("part 1", () => expect(part1(input)).toBe(8421));
+  test("part 2", () => expect(part2(input)).toBe(83359));
 } else {
   console.log("part 1:", part1(input));
+  console.log("part 2:", part2(input));
 }
