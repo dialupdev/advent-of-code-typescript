@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Solving puzzles from adventofcode.com",
   "private": true,
-  "author": "Steve Davis <steve@celery.club>",
+  "author": "Steve Davis <steve@dialup.dev>",
   "license": "MIT",
   "type": "module",
   "engines": {
