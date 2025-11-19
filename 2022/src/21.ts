@@ -52,8 +52,6 @@ function part1(input: string): number {
 const input = (await Bun.file("./2022/input/21.txt").text()).trimEnd();
 
 if (import.meta.env.NODE_ENV === "test") {
-  const { test, expect } = await import("bun:test");
-
   test("part 1", () => expect(part1(input)).toBe(121868120894282));
 } else {
   console.log("part 1:", part1(input));

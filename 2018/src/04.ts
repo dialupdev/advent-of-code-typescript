@@ -108,8 +108,6 @@ function part2(input: string) {
 const input = (await Bun.file("./2018/input/04.txt").text()).trimEnd();
 
 if (import.meta.env.NODE_ENV === "test") {
-  const { test, expect } = await import("bun:test");
-
   test("part 1", () => expect(part1(input)).toBe(8421));
   test("part 2", () => expect(part2(input)).toBe(83359));
 } else {
