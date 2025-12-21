@@ -88,7 +88,7 @@ function part2(input: string): string {
   return renderPixelMatrix(pixelMatrix);
 }
 
-const input = (await Bun.file("./2022/input/10.txt").text()).trimEnd();
+const input = await readInputFile("./2022/input/10.txt");
 
 if (import.meta.env.NODE_ENV === "test") {
   test("part 1", () => expect(part1(input)).toBe(11820));

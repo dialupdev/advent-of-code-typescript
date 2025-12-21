@@ -41,7 +41,7 @@ function part2(input: string): number {
   return left.map(a => a * (frequencyMap.get(a) || 0)).reduce((a, b) => a + b);
 }
 
-const input = (await Bun.file("./2024/input/01.txt").text()).trimEnd();
+const input = await readInputFile("./2024/input/01.txt");
 
 if (import.meta.env.NODE_ENV === "test") {
   test("part 1", () => expect(part1(input)).toBe(1197984));

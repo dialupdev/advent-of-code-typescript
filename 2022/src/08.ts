@@ -104,7 +104,7 @@ function part2(input: string): number {
   return Math.max(...scenicScoreMatrix.flat());
 }
 
-const input = (await Bun.file("./2022/input/08.txt").text()).trimEnd();
+const input = await readInputFile("./2022/input/08.txt");
 
 if (import.meta.env.NODE_ENV === "test") {
   test("part 1", () => expect(part1(input)).toBe(1719));

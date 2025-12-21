@@ -31,7 +31,7 @@ function part2(input: string): number {
     .reduce((a, b) => a + b);
 }
 
-const input = (await Bun.file("./2022/input/03.txt").text()).trimEnd();
+const input = await readInputFile("./2022/input/03.txt");
 
 if (import.meta.env.NODE_ENV === "test") {
   test("part 1", () => expect(part1(input)).toBe(8072));

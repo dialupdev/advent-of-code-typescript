@@ -51,7 +51,7 @@ function part2(input: string): string {
   }
 }
 
-const input = (await Bun.file("./2018/input/02.txt").text()).trimEnd();
+const input = await readInputFile("./2018/input/02.txt");
 
 if (import.meta.env.NODE_ENV === "test") {
   test("part 1", () => expect(part1(input)).toBe(7808));

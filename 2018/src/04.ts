@@ -105,7 +105,7 @@ function part2(input: string) {
   return mostConsistentGuardId * sleepiestMinute;
 }
 
-const input = (await Bun.file("./2018/input/04.txt").text()).trimEnd();
+const input = await readInputFile("./2018/input/04.txt");
 
 if (import.meta.env.NODE_ENV === "test") {
   test("part 1", () => expect(part1(input)).toBe(8421));

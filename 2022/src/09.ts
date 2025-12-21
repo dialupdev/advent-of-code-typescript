@@ -82,7 +82,7 @@ function part2(input: string): number {
   return countTailPositions(10, input);
 }
 
-const input = (await Bun.file("./2022/input/09.txt").text()).trimEnd();
+const input = await readInputFile("./2022/input/09.txt");
 
 if (import.meta.env.NODE_ENV === "test") {
   test("part 1", () => expect(part1(input)).toBe(5981));

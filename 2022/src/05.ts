@@ -62,7 +62,7 @@ function part2(input: string): string {
   return stacks.map(stack => stack[stack.length - 1]).join("");
 }
 
-const input = (await Bun.file("./2022/input/05.txt").text()).trimEnd();
+const input = await readInputFile("./2022/input/05.txt");
 
 if (import.meta.env.NODE_ENV === "test") {
   test("part 1", () => expect(part1(input)).toBe("FZCMJCRHZ"));

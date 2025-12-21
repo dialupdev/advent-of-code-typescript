@@ -99,7 +99,7 @@ function part1(input: string): number {
   return inspectionCounts[0] * inspectionCounts[1];
 }
 
-const input = (await Bun.file("./2022/input/11.txt").text()).trimEnd();
+const input = await readInputFile("./2022/input/11.txt");
 
 if (import.meta.env.NODE_ENV === "test") {
   test("part 1", () => expect(part1(input)).toBe(151312));
