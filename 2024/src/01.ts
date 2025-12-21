@@ -43,9 +43,9 @@ function part2(input: string): number {
 
 const input = await readInputFile("./2024/input/01.txt");
 
-if (import.meta.env.NODE_ENV === "test") {
-  test("part 1", () => expect(part1(input)).toBe(1197984));
-  test("part 2", () => expect(part2(input)).toBe(23387399));
+if (process.env.NODE_TEST_CONTEXT) {
+  test("part 1", () => assert.equal(part1(input), 1197984));
+  test("part 2", () => assert.equal(part2(input), 23387399));
 } else {
   console.log("part 1:", part1(input));
   console.log("part 2:", part2(input));

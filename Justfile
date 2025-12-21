@@ -2,7 +2,9 @@ default:
 	@just --list
 
 run year day:
-	@bun ./{{year}}/src/{{day}}.ts
+	@node --experimental-transform-types --disable-warning=ExperimentalWarning \
+	--import ./setup.ts ./{{year}}/src/{{day}}.ts
 
 test year day="all":
-	@bun test ./{{year}}/src/{{ if day != "all" { (day + ".ts") } else { "*" } }}
+	@node --experimental-transform-types --disable-warning=ExperimentalWarning \
+	--import ./setup.ts --test ./{{year}}/src/{{ if day != "all" { (day + ".ts") } else { "*" } }}

@@ -46,8 +46,8 @@ function part1(input: string): number {
 
 const input = "2 54 992917 5270417 2514 28561 0 990";
 
-if (import.meta.env.NODE_ENV === "test") {
-  test("part 1", () => expect(part1(input)).toBe(222461));
+if (process.env.NODE_TEST_CONTEXT) {
+  test("part 1", () => assert.equal(part1(input), 222461));
 } else {
   console.log("part 1:", part1(input));
 }

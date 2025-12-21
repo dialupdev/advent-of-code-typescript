@@ -1,7 +1,7 @@
 declare global {
   const readInputFile: (path: string) => Promise<string>;
-  const test: typeof import("bun:test").test;
-  const expect: typeof import("bun:test").expect;
+  const test: typeof import("node:test");
+  const assert: typeof import("node:assert/strict");
 }
 
 export {};
