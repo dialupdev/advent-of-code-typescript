@@ -27,6 +27,6 @@
     "@types/lodash.range": "^3.2.9",
     "@types/node": "^26.6.6",
     "prettier": "^3.7.4",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   }
 }
