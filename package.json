@@ -1,20 +1,16 @@
 {
   "name": "advent-of-code",
   "version": "1.0.0",
-  "description": "Solving puzzles from adventofcode.com",
   "private": true,
-  "author": "Steve Davis <steve@dialup.dev>",
+  "description": "Solving puzzles from adventofcode.com",
   "license": "MIT",
+  "author": "Steve Davis <steve@dialup.dev>",
   "type": "module",
-  "engines": {
-    "node": "^26",
-    "npm": "^12"
-  },
   "scripts": {
     "tsc": "tsc --noEmit",
-    "prettier": "prettier --check .",
-    "prettier:fix": "prettier --write .",
-    "lint": "npm run tsc && npm run prettier"
+    "fmt": "oxfmt --check",
+    "fmt:fix": "oxfmt",
+    "check": "npm run tsc && npm run fmt"
   },
   "dependencies": {
     "lodash.chunk": "^4.2.0",
@@ -26,7 +22,11 @@
     "@types/lodash.maxby": "^4.6.9",
     "@types/lodash.range": "^3.2.9",
     "@types/node": "^26.6.6",
-    "prettier": "^3.7.4",
+    "oxfmt": "^0.79.0",
     "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": "^26",
+    "npm": "^12"
   }
 }
