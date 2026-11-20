@@ -3,7 +3,7 @@
 function createMonkeys(input: string): Map<string, string> {
   const monkeys = new Map<string, string>();
 
-  input.split("\n").forEach(line => {
+  input.split("\n").forEach((line) => {
     const [key, value] = line.split(": ");
 
     monkeys.set(key, value);

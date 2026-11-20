@@ -3,12 +3,12 @@
 function part1(input: string): number {
   return input
     .split("\n")
-    .map(num => parseInt(num, 10))
+    .map((num) => parseInt(num, 10))
     .reduce((a, b) => a + b);
 }
 
 function part2(input: string): number {
-  const numbers = input.split("\n").map(number => parseInt(number));
+  const numbers = input.split("\n").map((number) => parseInt(number));
   const knownFrequencies = new Set();
 
   let frequency = 0;

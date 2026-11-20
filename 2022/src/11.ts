@@ -38,7 +38,7 @@ class Monkey {
   public inspectItems(monkeys: Monkey[]) {
     this.inspectionCount += this.items.length;
 
-    this.items.forEach(item => {
+    this.items.forEach((item) => {
       // Inspect item
       let itemValue = this.operation(item);
       // Post-inspection worry reduction
@@ -61,10 +61,10 @@ function createMonkeys(input: string): Monkey[] {
 
   input
     .split("\n\n")
-    .map(group => group.split("\n"))
-    .forEach(lines => {
+    .map((group) => group.split("\n"))
+    .forEach((lines) => {
       const itemsMatch = lines[1].match(/(\d+),?/g);
-      const items = itemsMatch.map(item => parseInt(item, 10));
+      const items = itemsMatch.map((item) => parseInt(item, 10));
 
       const operationMatch = lines[2].match(/(\+|\*) (.+)/);
       const [_, operator, opValue] = operationMatch;
@@ -92,13 +92,13 @@ function part1(input: string): number {
   // Run game for 20 rounds
   for (let i = 0; i < roundCount; i++) {
     // During each round, give each monkey a turn
-    monkeys.forEach(monkey => {
+    monkeys.forEach((monkey) => {
       monkey.inspectItems(monkeys);
     });
   }
 
   const inspectionCounts = monkeys
-    .map(monkey => monkey.inspectionCount)
+    .map((monkey) => monkey.inspectionCount)
     .sort((a, b) => a - b)
     .reverse();
 

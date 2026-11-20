@@ -2,7 +2,7 @@
 
 function parseInput(input: string): [string[][], string[]] {
   const lines = input.split("\n");
-  const dividerIndex = lines.findIndex(line => line === "");
+  const dividerIndex = lines.findIndex((line) => line === "");
 
   // Find column indexes
   const columnIndexes = lines
@@ -15,7 +15,7 @@ function parseInput(input: string): [string[][], string[]] {
   // Use column indexes to populate stacks
   const stacksInput = lines.slice(0, dividerIndex);
 
-  stacksInput.toReversed().forEach(line => {
+  stacksInput.toReversed().forEach((line) => {
     columnIndexes.forEach((columnIndex, i) => {
       const char = line[columnIndex];
 
@@ -39,27 +39,27 @@ function parseCommand(command: string) {
 function part1(input: string): string {
   const [stacks, commands] = parseInput(input);
 
-  commands.forEach(command => {
+  commands.forEach((command) => {
     const [count, fromIndex, toIndex] = parseCommand(command);
     const cratesToMove = stacks[fromIndex].splice(-count, count).reverse();
 
     stacks[toIndex].push(...cratesToMove);
   });
 
-  return stacks.map(stack => stack[stack.length - 1]).join("");
+  return stacks.map((stack) => stack[stack.length - 1]).join("");
 }
 
 function part2(input: string): string {
   const [stacks, commands] = parseInput(input);
 
-  commands.forEach(command => {
+  commands.forEach((command) => {
     const [count, fromIndex, toIndex] = parseCommand(command);
     const cratesToMove = stacks[fromIndex].splice(-count, count);
 
     stacks[toIndex].push(...cratesToMove);
   });
 
-  return stacks.map(stack => stack[stack.length - 1]).join("");
+  return stacks.map((stack) => stack[stack.length - 1]).join("");
 }
 
 const input = await readInputFile("./2022/input/05.txt");

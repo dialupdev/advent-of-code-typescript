@@ -3,8 +3,8 @@
 function markClaims(input: string): Map<string, Set<number>> {
   const claims = new Map();
 
-  input.split("\n").forEach(line => {
-    const matches = [...line.matchAll(/\d+/g)].map(match => parseInt(match[0], 10));
+  input.split("\n").forEach((line) => {
+    const matches = [...line.matchAll(/\d+/g)].map((match) => parseInt(match[0], 10));
     const [id, left, top, width, height] = matches;
 
     for (let x = left; x < left + width; x++) {
@@ -26,7 +26,7 @@ function markClaims(input: string): Map<string, Set<number>> {
 function part1(input: string): number {
   const claims = markClaims(input);
 
-  return [...claims.values()].filter(ids => ids.size > 1).length;
+  return [...claims.values()].filter((ids) => ids.size > 1).length;
 }
 
 function part2(input: string): number {
@@ -35,11 +35,11 @@ function part2(input: string): number {
   const allClaims = new Set<number>();
   const contestedClaims = new Set<number>();
 
-  claims.values().forEach(ids => {
-    ids.forEach(id => allClaims.add(id));
+  claims.values().forEach((ids) => {
+    ids.forEach((id) => allClaims.add(id));
 
     if (ids.size > 1) {
-      ids.forEach(id => contestedClaims.add(id));
+      ids.forEach((id) => contestedClaims.add(id));
     }
   });
 

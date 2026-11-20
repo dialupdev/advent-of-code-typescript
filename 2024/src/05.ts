@@ -5,7 +5,7 @@ type RuleMap = Map<number, Set<number>>;
 function buildRuleMap(rules: string): RuleMap {
   const ruleMap: RuleMap = new Map();
 
-  rules.split("\n").forEach(rule => {
+  rules.split("\n").forEach((rule) => {
     const [before, after] = rule.split("|").map(Number);
 
     if (!ruleMap.has(before)) {
@@ -28,8 +28,8 @@ function part1(input: string): number {
 
   return updates
     .split("\n")
-    .map(update => update.split(",").map(Number))
-    .filter(pages => {
+    .map((update) => update.split(",").map(Number))
+    .filter((pages) => {
       for (let i = 0; i < pages.length - 1; i++) {
         if (!checkOrder(ruleMap, pages[i], pages[i + 1])) {
           // Sorted incorrectly, so discard this update
@@ -39,7 +39,7 @@ function part1(input: string): number {
 
       return true;
     })
-    .map(pages => pages[Math.floor(pages.length / 2)])
+    .map((pages) => pages[Math.floor(pages.length / 2)])
     .reduce((a, b) => a + b);
 }
 
@@ -49,8 +49,8 @@ function part2(input: string): number {
 
   return updates
     .split("\n")
-    .map(update => update.split(",").map(Number))
-    .filter(pages => {
+    .map((update) => update.split(",").map(Number))
+    .filter((pages) => {
       for (let i = 0; i < pages.length - 1; i++) {
         if (!checkOrder(ruleMap, pages[i], pages[i + 1])) {
           // Sorted incorrectly, so keep this update
@@ -60,10 +60,10 @@ function part2(input: string): number {
 
       return false;
     })
-    .map(pages => {
+    .map((pages) => {
       return pages.toSorted((a, b) => (checkOrder(ruleMap, a, b) ? 1 : -1));
     })
-    .map(pages => pages[Math.floor(pages.length / 2)])
+    .map((pages) => pages[Math.floor(pages.length / 2)])
     .reduce((a, b) => a + b);
 }
 

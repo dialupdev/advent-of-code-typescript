@@ -38,14 +38,14 @@ function createBranch(
   const firstValue = values.shift();
   const newValue = operate(operator, totalSoFar, firstValue);
 
-  return allOperators.some(op => createBranch(target, newValue, [...values], allOperators, op));
+  return allOperators.some((op) => createBranch(target, newValue, [...values], allOperators, op));
 }
 
 function part1(input: string): number {
   const lines = input.split("\n");
 
   return lines
-    .filter(line => {
+    .filter((line) => {
       const split = line.split(": ");
       const target = Number(split[0]);
       const [firstValue, ...otherValues] = split[1].split(" ").map(Number);
@@ -56,7 +56,7 @@ function part1(input: string): number {
         createBranch(target, firstValue, [...otherValues], allOperators, "*")
       );
     })
-    .map(line => {
+    .map((line) => {
       const split = line.split(": ");
       const target = Number(split[0]);
       return target;
@@ -68,7 +68,7 @@ function part2(input: string): number {
   const lines = input.split("\n");
 
   return lines
-    .filter(line => {
+    .filter((line) => {
       const split = line.split(": ");
       const target = Number(split[0]);
       const [firstValue, ...otherValues] = split[1].split(" ").map(Number);
@@ -80,7 +80,7 @@ function part2(input: string): number {
         createBranch(target, firstValue, [...otherValues], allOperators, "||")
       );
     })
-    .map(line => {
+    .map((line) => {
       const split = line.split(": ");
       const target = Number(split[0]);
       return target;

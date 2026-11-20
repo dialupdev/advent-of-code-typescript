@@ -2,7 +2,7 @@
 
 function part1(input: string): number {
   return [...input.matchAll(/mul\((\d{1,3}),(\d{1,3})\)/g)]
-    .map(match => Number(match[1]) * Number(match[2]))
+    .map((match) => Number(match[1]) * Number(match[2]))
     .reduce((a, b) => a + b);
 }
 
@@ -10,7 +10,7 @@ function part2(input: string): number {
   let total = 0;
   let enabled = true;
 
-  [...input.matchAll(/mul\((\d{1,3}),(\d{1,3})\)|do\(\)|don\'t\(\)/g)].forEach(match => {
+  [...input.matchAll(/mul\((\d{1,3}),(\d{1,3})\)|do\(\)|don\'t\(\)/g)].forEach((match) => {
     if (match[0] === "do()") {
       enabled = true;
     } else if (match[0] === "don't()") {

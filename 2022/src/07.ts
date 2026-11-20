@@ -24,7 +24,7 @@ function cd(root: Directory, cwd: Directory, path: string): Directory {
     return cwd.parent;
   }
 
-  let newCwd = cwd.children.find(child => child.path === path);
+  let newCwd = cwd.children.find((child) => child.path === path);
 
   if (!newCwd) {
     newCwd = new Directory(path, cwd);
@@ -46,7 +46,7 @@ function addSizeRecursive(cwd: Directory, size: number): void {
 function buildFs(root: Directory, input: string[]): void {
   let cwd: Directory;
 
-  input.forEach(line => {
+  input.forEach((line) => {
     const cdCommand = line.match(/^\$ cd (.+)/);
 
     if (cdCommand) {
@@ -70,7 +70,7 @@ function sumMatchingDirSizes(currentDir: Directory): number {
     totalSize += currentDir.size;
   }
 
-  currentDir.children.forEach(child => {
+  currentDir.children.forEach((child) => {
     totalSize += sumMatchingDirSizes(child);
   });
 
@@ -84,7 +84,7 @@ function findSmallestMatchingDir(currentDir: Directory, spaceNeeded: number): nu
     smallestMatchingSize = Math.min(smallestMatchingSize, currentDir.size);
   }
 
-  currentDir.children.forEach(child => {
+  currentDir.children.forEach((child) => {
     smallestMatchingSize = Math.min(smallestMatchingSize, findSmallestMatchingDir(child, spaceNeeded));
   });
 

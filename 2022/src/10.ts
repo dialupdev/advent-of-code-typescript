@@ -6,7 +6,7 @@ const CRT_HEIGHT = 6;
 function buildCommands(input: string): number[] {
   const commands: number[] = [];
 
-  input.split("\n").forEach(line => {
+  input.split("\n").forEach((line) => {
     const addMatch = line.match(/^addx (-?\d+)/);
 
     commands.push(0);
@@ -44,7 +44,7 @@ function part1(input: string): number {
   let x = 1;
   let signalStrengthSum = 0;
 
-  buildCommands(input).forEach(command => {
+  buildCommands(input).forEach((command) => {
     cycle++;
 
     if ((cycle - 20) % 40 === 0) {
@@ -65,7 +65,7 @@ function part2(input: string): string {
   let i = 0;
   let j = 0;
 
-  buildCommands(input).forEach(command => {
+  buildCommands(input).forEach((command) => {
     cycle++;
 
     if (Math.abs(x - j) <= 1) {

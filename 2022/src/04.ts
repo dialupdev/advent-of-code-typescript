@@ -7,7 +7,7 @@ function parseLine(line: string): [number, number, number, number] {
 }
 
 function part1(input: string): number {
-  return input.split("\n").filter(line => {
+  return input.split("\n").filter((line) => {
     const [start1, end1, start2, end2] = parseLine(line);
 
     return (start1 <= start2 && end1 >= end2) || (start2 <= start1 && end2 >= end1);
@@ -15,7 +15,7 @@ function part1(input: string): number {
 }
 
 function part2(input: string): number {
-  return input.split("\n").filter(line => {
+  return input.split("\n").filter((line) => {
     const [start1, end1, start2, end2] = parseLine(line);
 
     return (start1 <= start2 && end1 >= start2) || (start2 <= start1 && end2 >= start1);

@@ -17,7 +17,7 @@ function checkPair(a: number, b: number, lastDiffSign: number): [boolean, number
 }
 
 function part1(input: string): number {
-  return input.split("\n").filter(line => {
+  return input.split("\n").filter((line) => {
     const report = line.split(" ").map(Number);
 
     let lastDiffSign = undefined;

@@ -30,7 +30,7 @@ function part1(input: string): number {
 }
 
 function part2(input: string): number {
-  const reactedLengths = range(97, 122).map(char => reactedLength(input, char));
+  const reactedLengths = range(97, 122).map((char) => reactedLength(input, char));
 
   return Math.min(...reactedLengths);
 }

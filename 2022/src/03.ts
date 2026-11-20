@@ -11,10 +11,10 @@ function charPriority(char: string): number {
 function part1(input: string): number {
   return input
     .split("\n")
-    .map(contents => {
+    .map((contents) => {
       const half1 = contents.substring(0, contents.length / 2);
       const half2 = contents.substring(contents.length / 2);
-      const char = half1.split("").find(char => half2.includes(char));
+      const char = half1.split("").find((char) => half2.includes(char));
 
       return charPriority(char);
     })
@@ -23,8 +23,8 @@ function part1(input: string): number {
 
 function part2(input: string): number {
   return chunk(input.split("\n"), 3)
-    .map(group => {
-      const char = group[0].split("").find(char => group[1].includes(char) && group[2].includes(char));
+    .map((group) => {
+      const char = group[0].split("").find((char) => group[1].includes(char) && group[2].includes(char));
 
       return charPriority(char);
     })

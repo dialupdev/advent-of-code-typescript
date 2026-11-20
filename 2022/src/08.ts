@@ -1,7 +1,7 @@
 // https://adventofcode.com/2022/day/8
 
 function parseInput(input: string): number[][] {
-  return input.split("\n").map(line => line.split("").map(char => parseInt(char, 10)));
+  return input.split("\n").map((line) => line.split("").map((char) => parseInt(char, 10)));
 }
 
 function part1(input: string): number {

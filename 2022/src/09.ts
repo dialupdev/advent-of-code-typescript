@@ -63,7 +63,7 @@ function countTailPositions(length: number, input: string): number {
   const rope = [...Array(length)].map(() => ({ x: 0, y: 0 }));
   const tailPositionSet = new Set<string>();
 
-  input.split("\n").forEach(line => {
+  input.split("\n").forEach((line) => {
     const match = line.match(/(\w) (\d+)/)!;
     const direction = match[1];
     const distance = parseInt(match[2], 10);

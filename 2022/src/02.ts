@@ -28,7 +28,7 @@ function part1(input: string): number {
 
   return input
     .split("\n")
-    .map(line => {
+    .map((line) => {
       const [theirs, ours] = parseLine(line, encoder);
       const outcome = getOutcome(theirs, ours);
 
@@ -42,7 +42,7 @@ function part2(input: string): number {
 
   return input
     .split("\n")
-    .map(line => {
+    .map((line) => {
       const [theirs, outcome] = parseLine(line, encoder);
       const ours = getOurs(theirs, outcome);
 

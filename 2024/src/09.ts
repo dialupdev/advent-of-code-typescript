@@ -11,7 +11,7 @@ function createBlocks(input: string): Block[] {
   let blockId = 0;
   let freeSpace = false;
 
-  input.split("").forEach(value => {
+  input.split("").forEach((value) => {
     const id = freeSpace ? undefined : blockId++;
     const size = Number(value);
 
@@ -41,7 +41,7 @@ function calculateChecksum(blocks: Block[]): number {
   let index = 0;
 
   return blocks
-    .map(block => {
+    .map((block) => {
       const blockSum = calculateBlockSum(block.id, block.size, index);
       index += block.size;
 

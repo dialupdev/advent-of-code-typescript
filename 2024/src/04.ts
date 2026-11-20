@@ -56,21 +56,21 @@ function part1(input: string): number {
       const allDirections = Object.values(Direction) as Direction[];
 
       // Check if there is an "M" in any direction
-      const mDirections = allDirections.filter(direction => searchInDirection(lines, "M", direction, 1, x, y));
+      const mDirections = allDirections.filter((direction) => searchInDirection(lines, "M", direction, 1, x, y));
 
       if (mDirections.length === 0) {
         continue;
       }
 
       // Check if there is an "A" in any direction that an "M" was found
-      const aDirections = mDirections.filter(direction => searchInDirection(lines, "A", direction, 2, x, y));
+      const aDirections = mDirections.filter((direction) => searchInDirection(lines, "A", direction, 2, x, y));
 
       if (aDirections.length === 0) {
         continue;
       }
 
       // Check if there is an "S" in any direction that an "A" and an "M" were found
-      const sDirections = aDirections.filter(direction => searchInDirection(lines, "S", direction, 3, x, y));
+      const sDirections = aDirections.filter((direction) => searchInDirection(lines, "S", direction, 3, x, y));
 
       if (sDirections.length === 0) {
         continue;

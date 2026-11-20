@@ -44,7 +44,7 @@ function getGuardNaps(input: string): Map<number, Map<number, number>> {
   let currentGuardId = 0;
   let currentNapStart = 0;
 
-  lines.forEach(line => {
+  lines.forEach((line) => {
     const record = parseLine(line);
 
     if (record.action === Action.beginShift) {

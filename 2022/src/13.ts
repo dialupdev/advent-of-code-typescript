@@ -52,18 +52,18 @@ function part2(input: string): number {
 
   const packets = input
     .split("\n")
-    .filter(line => line !== "")
-    .map(line => JSON.parse(line))
+    .filter((line) => line !== "")
+    .map((line) => JSON.parse(line))
     .concat([divider1, divider2]);
 
   packets.sort(compareValues);
 
   const divider1Index = packets.findIndex(
-    packet => packet.length === 1 && packet[0]?.length === 1 && packet[0]?.[0] === 2
+    (packet) => packet.length === 1 && packet[0]?.length === 1 && packet[0]?.[0] === 2
   );
 
   const divider2Index = packets.findIndex(
-    packet => packet.length === 1 && packet[0]?.length === 1 && packet[0]?.[0] === 6
+    (packet) => packet.length === 1 && packet[0]?.length === 1 && packet[0]?.[0] === 6
   );
 
   return (divider1Index + 1) * (divider2Index + 1);

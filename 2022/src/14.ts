@@ -39,8 +39,8 @@ function createRocks(input: string): [Set<string>, number] {
   const filledSpace = new Set<string>();
   const lowestLedgeIndexes: number[] = [];
 
-  input.split("\n").forEach(line => {
-    const points = line.split(" -> ").map(pointString => {
+  input.split("\n").forEach((line) => {
+    const points = line.split(" -> ").map((pointString) => {
       const [x, y] = pointString.split(",");
       return [parseInt(x, 10), parseInt(y, 10)];
     });

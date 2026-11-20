@@ -1,10 +1,10 @@
 // https://adventofcode.com/2022/day/1
 
 function part1(input: string): number {
-  const totals = input.split("\n\n").map(group =>
+  const totals = input.split("\n\n").map((group) =>
     group
       .split("\n")
-      .map(line => parseInt(line, 10))
+      .map((line) => parseInt(line, 10))
       .reduce((a, b) => a + b)
   );
 
@@ -12,10 +12,10 @@ function part1(input: string): number {
 }
 
 function part2(input: string): number {
-  const totals = input.split("\n\n").map(group =>
+  const totals = input.split("\n\n").map((group) =>
     group
       .split("\n")
-      .map(line => parseInt(line, 10))
+      .map((line) => parseInt(line, 10))
       .reduce((a, b) => a + b)
   );
 
