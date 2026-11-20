@@ -1,15 +1,17 @@
 // https://adventofcode.com/2024/day/4
 
-enum Direction {
-  n,
-  ne,
-  e,
-  se,
-  s,
-  sw,
-  w,
-  nw,
-}
+const Direction = {
+  n: 0,
+  ne: 1,
+  e: 2,
+  se: 3,
+  s: 4,
+  sw: 5,
+  w: 6,
+  nw: 7,
+} as const;
+
+type Direction = (typeof Direction)[keyof typeof Direction];
 
 function searchInDirection(
   lines: string[],
@@ -53,21 +55,21 @@ function part1(input: string): number {
 
       const allDirections = Object.values(Direction) as Direction[];
 
-      // Check if there is a "M" in any direction
+      // Check if there is an "M" in any direction
       const mDirections = allDirections.filter(direction => searchInDirection(lines, "M", direction, 1, x, y));
 
       if (mDirections.length === 0) {
         continue;
       }
 
-      // Check if there is a "A" in any direction that an "M" was found
+      // Check if there is an "A" in any direction that an "M" was found
       const aDirections = mDirections.filter(direction => searchInDirection(lines, "A", direction, 2, x, y));
 
       if (aDirections.length === 0) {
         continue;
       }
 
-      // Check if there is a "S" in any direction that an "A" and an "M" were found
+      // Check if there is an "S" in any direction that an "A" and an "M" were found
       const sDirections = aDirections.filter(direction => searchInDirection(lines, "S", direction, 3, x, y));
 
       if (sDirections.length === 0) {

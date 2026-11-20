@@ -1,17 +1,23 @@
 // https://adventofcode.com/2022/day/11
 
 class Monkey {
+  public items: number[];
+  public operator: string;
+  public opValue: string;
+  public test: number;
+  public ifTrue: number;
+  public ifFalse: number;
   public operation: (x: number) => number;
   public inspectionCount = 0;
 
-  constructor(
-    public items: number[],
-    public operator: string,
-    public opValue: string,
-    public test: number,
-    public ifTrue: number,
-    public ifFalse: number
-  ) {
+  constructor(items: number[], operator: string, opValue: string, test: number, ifTrue: number, ifFalse: number) {
+    this.items = items;
+    this.operator = operator;
+    this.opValue = opValue;
+    this.test = test;
+    this.ifTrue = ifTrue;
+    this.ifFalse = ifFalse;
+
     const parsedOpValue = parseInt(opValue, 10);
 
     if (operator === "*") {

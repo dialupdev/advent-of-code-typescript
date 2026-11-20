@@ -1,10 +1,12 @@
 // https://adventofcode.com/2018/day/4
 
-enum Action {
-  beginShift,
-  fallAsleep,
-  wakeUp,
-}
+const Action = {
+  beginShift: "beginShift",
+  fallAsleep: "fallAsleep",
+  wakeUp: "wakeUp",
+} as const;
+
+type Action = (typeof Action)[keyof typeof Action];
 
 interface Record {
   action: Action;

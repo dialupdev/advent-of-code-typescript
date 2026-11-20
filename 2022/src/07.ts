@@ -6,13 +6,15 @@
 // We can just add each file's size to all relevant directories when it's listed.
 
 class Directory {
+  public path: string;
   public size = 0;
   public children: Directory[] = [];
+  public parent?: Directory;
 
-  constructor(
-    public path: string,
-    public parent?: Directory
-  ) {}
+  constructor(path: string, parent?: Directory) {
+    this.path = path;
+    this.parent = parent;
+  }
 }
 
 function cd(root: Directory, cwd: Directory, path: string): Directory {
